@@ -1,0 +1,21 @@
+=LAMBDA(arr,
+  LET(
+    cleanArr, IF(arr="", 0, arr),
+    posFirst, XMATCH(TRUE, cleanArr<>0),
+    posLast, LOOKUP(2, 1/(cleanArr<>0), SEQUENCE(1, COLUMNS(cleanArr))),
+    valFirst, INDEX(cleanArr, 1, posFirst),
+    valLast, INDEX(cleanArr, 1, posLast),
+    years, posLast - posFirst,
+    cagr, IF(years>0, (valLast/valFirst)^(1/years)-1, NA()),
+    cagrPct, cagr*100,
+    formattedCAGR,
+      IF(cagrPct>30,
+        TEXT(ROUND(cagrPct,0),"0"),
+        TEXT(ROUND(cagrPct,1),"0.0")
+      ),
+    IF(ISNUMBER(cagr),
+      formattedCAGR & " (" & TEXT(years,"0") & ")",
+      "Invalid input"
+    )
+  )
+)
